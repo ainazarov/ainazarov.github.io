@@ -1,0 +1,138 @@
+:root {
+  color-scheme: dark;
+  --page: #0c0d0e;
+  --ink: #f3f2ed;
+  --muted: #b2b4b1;
+  --line: #303232;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 6vw, 5rem) 4rem;
+}
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: white; text-decoration-thickness: 2px; }
+a:focus-visible, video:focus-visible { outline: 2px solid #f3f2ed; outline-offset: 4px; }
+h1, h2, h3, p, figure { margin: 0; }
+img, video { display: block; width: 100%; }
+section { scroll-margin-top: 1.5rem; }
+
+.masthead, nav { display: flex; align-items: center; }
+.masthead {
+  min-height: 4.75rem;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.home { font-weight: 600; letter-spacing: -.035em; }
+nav { gap: clamp(.875rem, 3vw, 2rem); font-size: .9375rem; color: var(--muted); }
+
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8%;
+  padding: clamp(2.5rem, 6vw, 5rem) 0;
+}
+h1 {
+  font-size: clamp(4rem, 7.6vw, 7rem);
+  font-weight: 500;
+  letter-spacing: -.075em;
+  line-height: .95;
+}
+.bio {
+  max-width: 30rem;
+  margin: 1.7rem 0 1.25rem;
+  padding-inline-start: 1.2em;
+  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.bio li + li { margin-top: .35em; }
+.bio li::marker { font-size: .72em; }
+.bio a { color: var(--ink); text-decoration-color: #676a68; }
+.quiet-link { display: inline-block; font-size: .9375rem; line-height: 1.5; }
+.portrait img { height: auto; }
+.section {
+  border-top: 1px solid var(--line);
+  padding: clamp(2rem, 4.4vw, 3.75rem) 0;
+}
+h2 {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.1;
+  margin-bottom: 1.75rem;
+}
+.preprint {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 4.5rem);
+}
+.crystal { height: auto; aspect-ratio: 3 / 2; object-fit: contain; mix-blend-mode: lighten; }
+.works article + article {
+  border-top: 1px solid var(--line);
+  padding-top: 1.75rem;
+  margin-top: 1.75rem;
+}
+.meta {
+  display: block;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.meta span { margin: 0 .25em; }
+h3 {
+  margin: .5rem 0 .65rem;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.18;
+}
+h3 a { text-decoration: none; }
+h3 a:hover { text-decoration: underline; }
+.works p:not(.meta), #notes p { max-width: 58ch; line-height: 1.6; color: var(--muted); }
+.works .quiet-link, #notes .quiet-link { margin-top: .85rem; }
+.drawing-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(9rem, 1fr);
+  gap: .75rem;
+  margin-top: 1.5rem;
+  padding-bottom: .7rem;
+  overflow-x: auto;
+}
+.drawing-strip img { aspect-ratio: 4 / 3; object-fit: contain; background: white; }
+.lecture-grid, .gallery-grid { display: grid; gap: 2rem 1.25rem; }
+.lecture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gallery-grid img { object-fit: contain; }
+figure a { display: block; }
+figure img, figure video { aspect-ratio: 4 / 3; background-color: #141515; }
+figure img { object-fit: cover; }
+figure video { object-fit: contain; }
+.lecture-grid img { aspect-ratio: 3 / 2; }
+figcaption { margin-top: .7rem; line-height: 1.45; }
+.lecture-grid figcaption { font-size: 1.15rem; }
+figcaption .meta { margin-bottom: .3rem; }
+
+@media (max-width: 48rem) {
+  .preprint { grid-template-columns: 1fr; gap: 1.5rem; }
+  .crystal { max-width: 30rem; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 38rem) {
+  .masthead { min-height: 4rem; gap: .75rem; flex-wrap: wrap; padding: .8rem 0; }
+  nav { gap: .8rem; }
+  .profile { grid-template-columns: 1fr; gap: 2rem; }
+  h1 { font-size: clamp(3.5rem, 14vw, 5.5rem); }
+  .portrait { width: min(100%, 24rem); }
+  .lecture-grid, .gallery-grid { grid-template-columns: 1fr; }
+}
